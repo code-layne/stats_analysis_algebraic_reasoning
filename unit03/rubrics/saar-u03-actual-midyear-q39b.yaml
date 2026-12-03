@@ -1,7 +1,7 @@
 # Rubric for saar-u03-actual-midyear item q39b (unit03/midyear/actual_exam).
 id: q39b
 points: 2
-task: "Respond to Jordan's claim that seniors are more likely to go to the dance because 90 > 40."
+task: "Respond to the dance organizer's claim that seniors are more likely to go to the dance because 90 > 40."
 criteria:
   - id: counts
     points: 1
