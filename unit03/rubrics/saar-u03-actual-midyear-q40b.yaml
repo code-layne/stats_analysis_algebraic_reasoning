@@ -1,7 +1,7 @@
 # Rubric for saar-u03-actual-midyear item q40b (unit03/midyear/actual_exam).
 id: q40b
 points: 2
-task: "Explain Riley's mistake in saying P(license or job) = 51/60 because 30 + 21 = 51."
+task: "Explain the student's mistake in saying P(license or job) = 51/60 because 30 + 21 = 51."
 criteria:
   - id: twice
     points: 1
