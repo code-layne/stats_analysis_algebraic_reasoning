@@ -1,0 +1,11 @@
+# Rubric for saar-u03-sample-midyear item q31b (unit03/midyear/sample_exam).
+id: q31b
+points: 2
+task: "Explain how changing the yearbook question to 'Do you think you get too much homework?' changes the type of data and the summary."
+criteria:
+  - id: type
+    points: 1
+    full: "Says the answers become yes/no labels, so the variable is categorical (no longer quantitative minutes)."
+  - id: summary
+    points: 1
+    full: "Says the staff can no longer report a mean (or median) number of minutes; it can only count answers and report a relative frequency / percent."

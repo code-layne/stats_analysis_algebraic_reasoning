@@ -1,0 +1,11 @@
+# Rubric for saar-u03-sample-midyear item q35a (unit03/midyear/sample_exam).
+id: q35a
+points: 2
+task: "Describe how to randomly assign 60 volunteers to gum and no-gum groups."
+criteria:
+  - id: method
+    points: 1
+    full: "A chance method: number the volunteers 1-60 and use a random number generator (or slips from a hat) to pick 30 distinct students."
+  - id: groups
+    points: 1
+    full: "Says the 30 chosen chew gum and the other 30 do not, so chance, not people, decides the groups."

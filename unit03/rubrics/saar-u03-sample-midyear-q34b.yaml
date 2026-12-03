@@ -1,0 +1,11 @@
+# Rubric for saar-u03-sample-midyear item q34b (unit03/midyear/sample_exam).
+id: q34b
+points: 2
+task: "Name the response bias invited by 'Don't you agree that phones distract students during class?' and rewrite it neutrally."
+criteria:
+  - id: name
+    points: 1
+    full: "Acquiescence (leading wording that invites agreement); demand or face-to-face pressure accepted with a reason."
+  - id: rewrite
+    points: 1
+    full: "A rewrite that pushes neither way, e.g. 'Do phones help, hurt, or make no difference to your learning during class?'"

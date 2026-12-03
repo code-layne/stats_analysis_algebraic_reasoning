@@ -1,0 +1,11 @@
+# Rubric for saar-u03-actual-midyear item q32b (unit03/midyear/actual_exam).
+id: q32b
+points: 2
+task: "Decide whether 30% (21 of 70 sampled Ridgeview students with a part-time job) is a parameter or a statistic, and whether a second random sample would give exactly 30%."
+criteria:
+  - id: statistic
+    points: 1
+    full: "Statistic, because it describes the 70 sampled students, not all 980."
+  - id: variability
+    points: 1
+    full: "No: a second random sample would probably give a different percent because of sampling variability."

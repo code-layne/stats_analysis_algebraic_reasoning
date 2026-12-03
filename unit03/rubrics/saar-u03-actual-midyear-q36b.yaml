@@ -1,0 +1,11 @@
+# Rubric for saar-u03-actual-midyear item q36b (unit03/midyear/actual_exam).
+id: q36b
+points: 2
+task: "Describe the shape of the vocabulary-quiz dot plot and explain why the mean (8) is less than the median (9)."
+criteria:
+  - id: shape
+    points: 1
+    full: "Skewed left: most values at 8-10 words with a long tail toward smaller values (down to 1)."
+  - id: explain
+    points: 1
+    full: "The mean uses every value, so the few low scores in the left tail pull it down; the median does not move with them."

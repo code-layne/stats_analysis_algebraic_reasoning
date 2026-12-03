@@ -1,0 +1,11 @@
+# Rubric for saar-u03-actual-midyear item q39b (unit03/midyear/actual_exam).
+id: q39b
+points: 2
+task: "Respond to Jordan's claim that seniors are more likely to go to the dance because 90 > 40."
+criteria:
+  - id: counts
+    points: 1
+    full: "Says raw counts can't be compared because the groups are different sizes (50 vs 150)."
+  - id: percents
+    points: 1
+    full: "Compares conditional percents, 80% vs 60%, and concludes freshmen are more likely to go."

@@ -1,0 +1,11 @@
+# Rubric for saar-u03-actual-midyear item q31b (unit03/midyear/actual_exam).
+id: q31b
+points: 2
+task: "Explain how changing the cafeteria question to 'How many minutes do Ridgeview sophomores wait in the lunch line?' changes the type of data and the summary."
+criteria:
+  - id: type
+    points: 1
+    full: "Says the answers become numbers of minutes, so the variable is quantitative (no longer categorical lunch lines)."
+  - id: summary
+    points: 1
+    full: "Says the staff can now compute a mean or median wait (and a spread), instead of only counting each line and reporting percents."

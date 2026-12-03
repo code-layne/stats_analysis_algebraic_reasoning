@@ -1,0 +1,11 @@
+# Rubric for saar-u03-actual-midyear item q33b (unit03/midyear/actual_exam).
+id: q33b
+points: 2
+task: "Explain why choosing 2 of the 4 grades at random and surveying everyone in them could mislead about the whole school."
+criteria:
+  - id: missing
+    points: 1
+    full: "Notes two whole grades would have no one in the sample (clusters alike inside, not a mix of the whole)."
+  - id: consequence
+    points: 1
+    full: "Explains that grades may answer differently, so the result may not represent the school; stratifying by grade guarantees every grade is included."

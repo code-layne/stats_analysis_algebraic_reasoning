@@ -1,0 +1,11 @@
+# Rubric for saar-u03-actual-midyear item q34b (unit03/midyear/actual_exam).
+id: q34b
+points: 2
+task: "Name the response bias invited by 'Wouldn't a longer lunch make the school day less stressful?' and rewrite it neutrally."
+criteria:
+  - id: name
+    points: 1
+    full: "Acquiescence (leading wording that invites agreement); demand or face-to-face pressure accepted with a reason."
+  - id: rewrite
+    points: 1
+    full: "A rewrite that pushes neither way, e.g. 'Should Ridgeview's lunch period be longer, shorter, or stay the same?'"

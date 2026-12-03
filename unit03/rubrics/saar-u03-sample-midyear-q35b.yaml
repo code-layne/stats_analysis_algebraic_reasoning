@@ -1,0 +1,11 @@
+# Rubric for saar-u03-sample-midyear item q35b (unit03/midyear/sample_exam).
+id: q35b
+points: 2
+task: "Decide whether the gum experiment shows gum caused higher scores, and say who the conclusion applies to."
+criteria:
+  - id: cause
+    points: 1
+    full: "Yes, because random assignment made the groups alike except for gum."
+  - id: scope
+    points: 1
+    full: "The subjects were volunteers, so the conclusion applies to students like these volunteers, not every student."

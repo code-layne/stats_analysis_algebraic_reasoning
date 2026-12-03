@@ -1,0 +1,11 @@
+# Rubric for saar-u03-actual-midyear item q40b (unit03/midyear/actual_exam).
+id: q40b
+points: 2
+task: "Explain Riley's mistake in saying P(license or job) = 51/60 because 30 + 21 = 51."
+criteria:
+  - id: twice
+    points: 1
+    full: "Says adding the circle totals counts the 12 juniors with both twice."
+  - id: fix
+    points: 1
+    full: "Correct count 18 + 12 + 9 = 39, so P = 39/60 = 0.65."
