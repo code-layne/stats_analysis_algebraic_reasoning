@@ -1,0 +1,11 @@
+# Rubric for saar-u03-actual-midyear item q35a (unit03/midyear/actual_exam).
+id: q35a
+points: 2
+task: "Describe how to randomly assign 40 volunteers to stretching and no-stretching groups."
+criteria:
+  - id: method
+    points: 1
+    full: "A chance method: names on identical slips drawn from a hat, or number 1-40 and use a random number generator to pick 20 distinct students."
+  - id: groups
+    points: 1
+    full: "Says the 20 chosen stretch and the other 20 do not, so chance, not people, decides the groups."

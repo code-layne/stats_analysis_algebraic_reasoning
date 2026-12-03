@@ -1,0 +1,11 @@
+# Rubric for saar-u03-actual-midyear item q37b (unit03/midyear/actual_exam).
+id: q37b
+points: 2
+task: "Use the 1.5 x IQR rule to decide whether the 2-point game is an outlier."
+criteria:
+  - id: fences
+    points: 1
+    full: "IQR = 6 and fences 3 and 27 points."
+  - id: decide
+    points: 1
+    full: "2 is below the lower fence of 3, so it is an outlier."

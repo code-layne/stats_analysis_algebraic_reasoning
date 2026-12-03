@@ -1,0 +1,11 @@
+# Rubric for saar-u03-sample-midyear item q34a (unit03/midyear/sample_exam).
+id: q34a
+points: 2
+task: "Name the sampling bias in surveying students as they enter the library after school, and say who is left out."
+criteria:
+  - id: name
+    points: 1
+    full: "Names convenience sampling or undercoverage."
+  - id: who
+    points: 1
+    full: "Names who had no chance (students who leave after school, ride the bus, have practice, etc.) and that they may feel differently."

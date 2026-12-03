@@ -1,0 +1,645 @@
+%! Mid-Year Exam: Units 1--3 (Lessons 1.0--3.2) — Sample Exam (blank)
+% The STUDY form of the cumulative mid-year exam. Parallel to actual_exam: same blueprint,
+% same item ideas in the same order, different contexts (Lakeview High here, Ridgeview High
+% there), numbers, vocabulary letters and multiple-choice letters.
+% Blueprint (40 questions, 100 points):
+%   Part A  Vocabulary & Short Answer   10 questions x 2 = 20   (5 matching + 5 write-the-term)
+%   Part B  Multiple Choice             20 questions x 2 = 40   (11-30, one or two per lesson)
+%   Part C  Free Response               10 questions x 4 = 40   (31-40, (a) 2 + (b) 2)
+% Part C spine: 31 data/variable type (1.0-1.1) · 32 population/statistic (1.2) · 33 stratified
+% allocation (1.3) · 34 bias (1.4) · 35 experiment (1.5-1.7) · 36 dot plot center/shape (2.1-2.2)
+% · 37 five-number summary + fences (2.3) · 38 comparing boxplots (2.4) · 39 two-way table (3.1)
+% · 40 Venn diagram (3.2).
+% Every number verified in Python (2026-12-03).
+%
+% THE KEY IS GENERATED, NEVER HAND-EDITED:
+%   python3 templates/lesson/mkkey.py unit03/midyear/sample_exam/main.tex \
+%       unit03/midyear/sample_exam_key/main.tex unit03/midyear/sample_exam_key/answers.json
+% Re-run it after every edit to this file.
+\documentclass[10pt]{article}
+\usepackage{saar-article}
+\usepackage{saar-boxes}
+\usepackage{grading}
+\gradingassignment{saar-u03-sample-midyear}
+\gradingcourse{stats_analysis_algebraic_reasoning}
+
+% Work blocks on a test need handwriting room, not typeset spacing. This moves
+% the blank and the key together, so it cannot open a page mismatch.
+\setlength{\workrowsep}{5pt}
+
+% Part-divider strip
+\newcommand{\parthead}[1]{%
+  \vspace{6pt}\noindent
+  {\tcbset{after={\par\nopagebreak}}% never strand a part header at a page foot
+   \begin{headlinebox}{cerulean}{\color{white}\bfseries #1}\end{headlinebox}}%
+  \nopagebreak\vspace{4pt}}
+
+% One horizontal boxplot on a tikz x-axis: \drawbox{y}{min}{Q1}{med}{Q3}{max}{label}
+\newcommand{\drawbox}[7]{%
+  \draw[charcoal, thick] (#2,#1) -- (#3,#1);
+  \draw[charcoal, thick] (#5,#1) -- (#6,#1);
+  \draw[charcoal, thick] (#2,#1-0.15) -- (#2,#1+0.15);
+  \draw[charcoal, thick] (#6,#1-0.15) -- (#6,#1+0.15);
+  \filldraw[fill=frost, draw=cerulean, thick] (#3,#1-0.3) rectangle (#5,#1+0.3);
+  \draw[cerulean, very thick] (#4,#1-0.3) -- (#4,#1+0.3);
+  \node[left, font=\small\bfseries] at (#2-0.5,#1) {#7};}
+
+% One dot-plot column: \dotcol{value}{count}
+\newcommand{\dotcol}[2]{\foreach \k in {1,...,#2} {\fill[cerulean] (#1,{0.3*\k}) circle[radius=0.11];}}
+
+% One Venn diagram frame (from lesson 3.2): #1 left-circle title, #2 right-circle title, then
+% the four regions (only left, both, only right, neither), then the group's label.
+\newcommand{\vennframe}[7]{%
+  \begin{tikzpicture}
+    \draw[thick, charcoal, fill=white] (-4.25,-1.8) rectangle (4.25,2.0);
+    \begin{scope}[blend mode=multiply]
+      \fill[frost] (-1.05,0) circle[radius=1.55];
+      \fill[goldbg] (1.05,0) circle[radius=1.55];
+    \end{scope}
+    \draw[thick, cerulean] (-1.05,0) circle[radius=1.55];
+    \draw[thick, goldacc] (1.05,0) circle[radius=1.55];
+    \node[font=\footnotesize\bfseries, align=center] at (-3.1,1.5) {#1};
+    \node[font=\footnotesize\bfseries, align=center] at (3.1,1.5) {#2};
+    \node at (-1.6,0) {#3};
+    \node at (0,0) {#4};
+    \node at (1.6,0) {#5};
+    \node at (3.45,-1.3) {#6};
+    \node[font=\scriptsize\itshape, anchor=north] at (0,1.98) {#7};
+  \end{tikzpicture}}
+
+\begin{document}
+
+\pageheader{Mid-Year Exam: Units 1--3}{Sample Exam\strut}
+% HEADER: \strut gives the subtitle a full line depth, so this header is exactly as
+% tall as the key's (whose "Answer Key" has descenders) and blank and key boxes line up.
+% NAMESTRIP: no name line. Graded pages are scanned, so they carry only the tracking id in the
+% strip; the student's name goes on math-shared's cover sheet (shared/graded_nameline_check.py).
+
+\vspace{0.10in}
+\begin{remindbox}
+\small
+\textbf{This is the sample mid-year exam --- a practice copy.} The real exam has the same three
+parts and the same kinds of questions, with different numbers and contexts. It covers every
+lesson from 1.0 through 3.2.
+
+\vspace{3pt}
+\textbf{Instructions:} Show all work. Answer every interpretation in context, with units.
+Write each final answer in its box. Only what is inside a box is graded.
+\textbf{40 questions, 100 points:} Part A $20$, Part B $40$, Part C $40$.
+\end{remindbox}
+
+% ======================================================================
+\parthead{Part A --- Vocabulary \& Short Answer \hfill 10 questions, 2 points each}
+
+\small
+\textbf{Questions 1--5.} Match each term to its description. Write the letter of the matching
+description in the box next to each term.
+
+\vspace{2pt}
+\begin{minipage}[t]{0.36\linewidth}
+\begin{enumerate}[leftmargin=1.9em, itemsep=3.5pt, topsep=1pt]
+  \item \gradedblank[id=q1, type=choice, points=2, answer={B}]{0.8cm}{11pt} Parameter
+  \item \gradedblank[id=q2, type=choice, points=2, answer={D}]{0.8cm}{11pt} Lurking variable
+  \item \gradedblank[id=q3, type=choice, points=2, answer={C}]{0.8cm}{11pt} Resistant
+  \item \gradedblank[id=q4, type=choice, points=2, answer={E}]{0.8cm}{11pt} Conditional relative frequency
+  \item \gradedblank[id=q5, type=choice, points=2, answer={A}]{0.8cm}{11pt} Sampling frame
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.61\linewidth}
+\begin{enumerate}[label=\Alph*., leftmargin=1.9em, itemsep=3.5pt, topsep=1pt]
+  \item The list of individuals a sample is actually drawn from.
+  \item A number that describes a whole population.
+  \item Barely moved by one extreme value.
+  \item A variable outside the study that moves both the explanatory and the response
+        variable.
+  \item An inside count of a two-way table divided by the total of one group.
+\end{enumerate}
+\end{minipage}
+
+\vspace{8pt}
+\textbf{Questions 6--10.} Write the vocabulary term that fits each description in its box.
+
+\begin{enumerate}[leftmargin=1.9em, itemsep=6pt, topsep=3pt, start=6]
+  \item A variable such as \emph{favorite sport} whose values are labels, not amounts.
+        \hfill \gradedblank[id=q6, type=short, points=2, answer={categorical}, check=text]{4.2cm}{0.75cm}
+  \item The shape of a distribution whose long tail stretches toward the larger values.
+        \hfill \gradedblank[id=q7, type=short, points=2, answer={skewed right}, check=text]{4.2cm}{0.75cm}
+  \item A study in which chance assigns subjects to treatment groups.
+        \hfill \gradedblank[id=q8, type=short, points=2, answer={experiment}, check=text]{4.2cm}{0.75cm}
+  \item The set of all possible outcomes of a chance process.
+        \hfill \gradedblank[id=q9, type=short, points=2, answer={sample space}, check=text]{4.2cm}{0.75cm}
+  \item A sample taken by choosing a random start, then every $k$th individual.
+        \hfill \gradedblank[id=q10, type=short, points=2, answer={systematic sample}, check=text]{4.2cm}{0.75cm}
+\end{enumerate}
+\normalsize
+
+% ======================================================================
+\boxguard[12]
+\parthead{Part B --- Multiple Choice \hfill 20 questions, 2 points each}
+
+\small
+Write the letter of the single best answer in its Letter box.
+\begin{enumerate}[leftmargin=2.2em, itemsep=5pt, topsep=2pt, start=11]
+
+% ---------------------------------------------------------------- 1.0
+\boxguard[9]
+\item A Lakeview survey records four variables for each student. Which variable is
+\textbf{categorical}, even though it is written with digits?
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item number of texts sent yesterday
+  \item minutes of sleep last night
+  \item home ZIP code
+  \item height in inches
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q11, type=choice, points=2, answer={C}]{0.9cm}{11pt}
+
+% ---------------------------------------------------------------- 1.1
+\boxguard[9]
+\item Which of these is a \textbf{statistical question}?
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item How many minutes do Lakeview juniors typically sleep on a school night?
+  \item How many minutes did Jordan sleep last night?
+  \item How many students are enrolled at Lakeview this year?
+  \item What time does first period start at Lakeview?
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q12, type=choice, points=2, answer={A}]{0.9cm}{11pt}
+
+\boxguard[9]
+\item The Lakeview newspaper staff has just written the question it wants to answer. What is
+the \textbf{next} stage of the data cycle?
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item formulate questions
+  \item organize the data
+  \item analyze and communicate
+  \item collect the data
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q13, type=choice, points=2, answer={D}]{0.9cm}{11pt}
+
+% ---------------------------------------------------------------- 1.2
+\boxguard[9]
+\item The registrar's records show that $52\%$ of all $1{,}240$ Lakeview students are girls.
+A survey of $80$ randomly chosen students finds that $62\%$ want a later start time. Which
+number is a \textbf{statistic}?
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item the $1{,}240$ students enrolled
+  \item the $62\%$ of the $80$ surveyed students who want a later start
+  \item the $52\%$ of all enrolled students who are girls
+  \item the percent of all $1{,}240$ students who want a later start
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q14, type=choice, points=2, answer={B}]{0.9cm}{11pt}
+
+\boxguard[9]
+\item Two different random samples of $50$ Lakeview students are asked whether they want a
+later start: $58\%$ say yes in one sample and $64\%$ in the other. The best explanation is
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item sampling variability --- different random samples give different statistics.
+  \item one of the two samples must be biased.
+  \item the parameter changed between the two samples.
+  \item the samples were too large to be accurate.
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q15, type=choice, points=2, answer={A}]{0.9cm}{11pt}
+
+% ---------------------------------------------------------------- 1.3
+\boxguard[9]
+\item The counselor randomly selects $4$ of Lakeview's $40$ homerooms and surveys every
+student in those $4$ homerooms. This is
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item a stratified sample.
+  \item a simple random sample.
+  \item a cluster sample.
+  \item a systematic sample.
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q16, type=choice, points=2, answer={C}]{0.9cm}{11pt}
+
+\boxguard[9]
+\item The cafeteria wants a systematic sample of $30$ of the day's $600$ lunch receipts, kept
+in order. Which plan works?
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item Take the first $30$ receipts of the day.
+  \item Start at receipt $1$ and take every $30$th receipt.
+  \item Let the cashier choose $30$ receipts that look typical.
+  \item Choose a random start from $1$ to $20$, then take every $20$th receipt.
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q17, type=choice, points=2, answer={D}]{0.9cm}{11pt}
+
+% ---------------------------------------------------------------- 1.4
+\boxguard[9]
+\item The student council mails a survey to $300$ randomly chosen Lakeview families. Only
+$90$ families send it back. Which problem is the biggest concern?
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item undercoverage
+  \item nonresponse
+  \item response bias from question order
+  \item sampling variability
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q18, type=choice, points=2, answer={B}]{0.9cm}{11pt}
+
+\boxguard[9]
+\item A survey of $200$ students picked from the library's sign-in sheet is biased. The council
+repeats it with $2{,}000$ students from the same sign-in sheet. What happens?
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item The estimate is more precise, but it still misses in the same direction.
+  \item The larger sample removes the bias.
+  \item The bias grows ten times larger, because the sample is ten times larger.
+  \item The result becomes a parameter.
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q19, type=choice, points=2, answer={A}]{0.9cm}{11pt}
+
+% ---------------------------------------------------------------- 1.5
+\boxguard[9]
+\item An observational study finds that Lakeview students who eat breakfast have higher GPAs
+than students who skip it. Which is a possible \textbf{lurking variable}?
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item the students' GPAs
+  \item whether a student eats breakfast
+  \item the number of students in the study
+  \item how regular a student's family routine is, which can affect both breakfast and study
+        time
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q20, type=choice, points=2, answer={D}]{0.9cm}{11pt}
+
+% ---------------------------------------------------------------- 1.6
+\boxguard[9]
+\item In an experiment, Lakeview students are randomly assigned to study with a new app or with
+flash cards. Neither the students nor the teacher who grades the quiz knows which group each
+student is in. This feature is called
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item replication.
+  \item double blinding.
+  \item confounding.
+  \item a lurking variable.
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q21, type=choice, points=2, answer={B}]{0.9cm}{11pt}
+
+% ---------------------------------------------------------------- 1.7
+\boxguard[9]
+\item Which question could be answered with a randomized \textbf{experiment}?
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item Does being a twin affect a student's height?
+  \item Does growing up on a farm change how much a student exercises?
+  \item Does listening to music while studying change vocabulary quiz scores?
+  \item Does being left-handed affect a student's handwriting speed?
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q22, type=choice, points=2, answer={C}]{0.9cm}{11pt}
+
+% ---------------------------------------------------------------- 1.8
+\boxguard[9]
+\item A Lakeview class of $28$ surveys itself: $12$ students prefer a Friday pep rally. Which
+statement is justified?
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item About $43\%$ of this class prefers a Friday rally. The class is a convenience sample,
+        so the percent cannot be scaled up to all of Lakeview.
+  \item About $43\%$ of all $1{,}240$ Lakeview students --- about $533$ students --- prefer a
+        Friday rally.
+  \item Most Lakeview students do not want a Friday rally, because $12$ is less than half of
+        $28$.
+  \item The class is a random sample, because the students did not choose to be in it.
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q23, type=choice, points=2, answer={A}]{0.9cm}{11pt}
+
+% ---------------------------------------------------------------- 2.1
+\boxguard[9]
+\item A dot plot of the number of pets owned by $30$ Lakeview students has most of its dots at
+$0$, $1$, and $2$, with a few dots stretching out to $7$. The distribution is
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item skewed left, because most of the dots pile up on the left.
+  \item symmetric, because it has only one peak.
+  \item skewed left, because the few large values are unusual.
+  \item skewed right, because the long tail stretches toward the larger values.
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q24, type=choice, points=2, answer={D}]{0.9cm}{11pt}
+
+% ---------------------------------------------------------------- 2.2
+\boxguard[9]
+\item Six students read these numbers of books over the summer: $2$, $3$, $3$, $5$, $8$, $15$.
+Which is correct?
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item mean $= 4$, median $= 6$
+  \item mean $= 6$, median $= 4$
+  \item mean $= 6$, median $= 3$
+  \item mean $= 5$, median $= 4$
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q25, type=choice, points=2, answer={B}]{0.9cm}{11pt}
+
+\boxguard[9]
+\item A teacher adds $5$ points to every student's test score. What happens to the mean and the
+standard deviation of the scores?
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item Both increase by $5$.
+  \item The mean stays the same; the standard deviation increases by $5$.
+  \item The mean increases by $5$; the standard deviation does not change.
+  \item Neither one changes.
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q26, type=choice, points=2, answer={C}]{0.9cm}{11pt}
+
+% ---------------------------------------------------------------- 2.3
+\boxguard[9]
+\item The five-number summary of Lakeview students' bus-ride times, in minutes, is
+$12$, $20$, $24$, $28$, $45$. Which statement is correct?
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item $45$ is an outlier, because it is above the upper fence of $40$.
+  \item $45$ is not an outlier, because the maximum is never an outlier.
+  \item $12$ is an outlier, because it is below $Q_1 = 20$.
+  \item There are no outliers, because the IQR is only $8$.
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q27, type=choice, points=2, answer={A}]{0.9cm}{11pt}
+
+% ---------------------------------------------------------------- 2.4
+\boxguard[9]
+\item Class 1's test scores are strongly skewed left with an outlier. Class 2's are roughly
+symmetric with no outliers. To compare the two classes, you should use
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item the mean and standard deviation for both classes.
+  \item the mean and standard deviation for Class 2, and the median and IQR for Class 1.
+  \item the range for both classes.
+  \item the median and IQR for both classes, because one class is skewed with an outlier.
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q28, type=choice, points=2, answer={D}]{0.9cm}{11pt}
+
+% ---------------------------------------------------------------- 3.1
+\boxguard[14]
+\item The table shows how $200$ Lakeview students get lunch.
+
+\vspace{2pt}
+{\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l c c c}
+\rowcolor{frost}
+ & \textbf{Packs a lunch} & \textbf{Buys cafeteria lunch} & \textbf{Total} \\
+9th grade  & $30$ & $90$  & $120$ \\
+12th grade & $45$ & $35$  & $80$ \\
+Total      & $75$ & $125$ & $200$ \\
+\end{tabular}\par}
+
+\vspace{2pt}
+What percent of the \textbf{12th graders} pack a lunch?
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item $45 \div 200 = 22.5\%$
+  \item $45 \div 75 = 60\%$
+  \item $45 \div 80 \approx 56\%$
+  \item $80 \div 200 = 40\%$
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q29, type=choice, points=2, answer={C}]{0.9cm}{11pt}
+
+% ---------------------------------------------------------------- 3.2
+\boxguard[9]
+\item A number cube is rolled once. Event $A$ is \emph{roll a $1$ or a $2$}; event $B$ is
+\emph{roll a $5$ or a $6$}. Events $A$ and $B$ are
+\begin{enumerate}[label=(\Alph*), leftmargin=1.8em, itemsep=1pt, topsep=1pt]
+  \item complementary.
+  \item mutually exclusive, but not complementary.
+  \item complementary, but not mutually exclusive.
+  \item neither mutually exclusive nor complementary.
+\end{enumerate}
+\hfill \textbf{Letter:} \gradedblank[id=q30, type=choice, points=2, answer={B}]{0.9cm}{11pt}
+
+\end{enumerate}
+\normalsize
+
+% ======================================================================
+\boxguard[24]
+\parthead{Part C --- Free Response \hfill 10 questions, 4 points each}
+
+\small
+Show your work. Write each final answer in its box; explain in complete sentences, in context.
+\begin{enumerate}[leftmargin=2.2em, itemsep=10pt, topsep=2pt, start=31]
+
+% ---------------------------------------------------------------- 31 (1.0, 1.1)
+\item The Lakeview yearbook staff wants to answer this question: \emph{``How many minutes do
+Lakeview seniors typically spend on homework on a school night?''}
+
+\vspace{3pt}
+(a) Name the individuals, and say whether the variable of interest is categorical or
+quantitative.
+
+\vspace{3pt}
+Individuals: \gradedblank[id=q31a1, type=short, points=1, answer={Lakeview seniors}, check=text]{5cm}{0.75cm}
+\hfill Variable type: \gradedblank[id=q31a2, type=short, points=1, answer={quantitative}, check=text]{3.6cm}{0.75cm}
+
+\vspace{4pt}
+(b) A staff member wants to ask instead: \emph{``Do you think you get too much homework?''}
+Explain how this change affects the type of data the staff collects and the summary it can
+report.
+
+\gradedresponse{\gradedblank[id=q31b, type=rubric, points=2, rubric=../rubrics/saar-u03-sample-midyear-q31b.yaml, display={The answers become yes/no labels, so the variable is categorical. The staff can no longer compute a mean number of minutes; it can only count the answers and report a relative frequency, such as the percent who say yes.}]{\linewidth}{2in}}
+
+% ---------------------------------------------------------------- 32 (1.2)
+\boxguard[22]
+\item To estimate the percent of all $1{,}240$ Lakeview students who ride a bike to school, the
+council randomly selects $100$ students. Of these, $14$ ride a bike.
+
+\vspace{3pt}
+(a) Name the population and the sample.
+
+\vspace{3pt}
+Population: \gradedblank[id=q32a1, type=short, points=1, answer={all 1,240 Lakeview students}, check=text]{5.2cm}{0.75cm}
+\hfill Sample: \gradedblank[id=q32a2, type=short, points=1, answer={the 100 students selected}, check=text]{5.2cm}{0.75cm}
+
+\vspace{4pt}
+(b) Is $14\%$ a parameter or a statistic? Would a second random sample of $100$ students give
+exactly $14\%$? Explain.
+
+\gradedresponse{\gradedblank[id=q32b, type=rubric, points=2, rubric=../rubrics/saar-u03-sample-midyear-q32b.yaml, display={A statistic: it describes the 100 students in the sample, not all 1,240. A second random sample would probably give a different percent, because of sampling variability --- the statistic changes from sample to sample.}]{\linewidth}{2in}}
+
+% ---------------------------------------------------------------- 33 (1.3)
+\boxguard[22]
+\item Lakeview has $1{,}300$ students: $400$ ninth graders, $350$ tenth graders, $300$
+eleventh graders, and $250$ twelfth graders. The council wants a \textbf{stratified sample} of
+$52$ students, with each grade in proportion to its size.
+
+\vspace{3pt}
+(a) How many students should the council choose from each grade?
+
+\begin{work}
+  52 \div 1300 &= 0.04 \\
+  400(0.04) &= 16, \quad 350(0.04) = 14, \quad 300(0.04) = 12, \quad 250(0.04) = 10
+\end{work}
+
+\vspace{2pt}
+9th: \gradedblank[id=q33a1, type=short, points=0.5, answer={16}, check=numeric]{1.4cm}{0.75cm}
+\hfill 10th: \gradedblank[id=q33a2, type=short, points=0.5, answer={14}, check=numeric]{1.4cm}{0.75cm}
+\hfill 11th: \gradedblank[id=q33a3, type=short, points=0.5, answer={12}, check=numeric]{1.4cm}{0.75cm}
+\hfill 12th: \gradedblank[id=q33a4, type=short, points=0.5, answer={10}, check=numeric]{1.4cm}{0.75cm}
+
+\vspace{4pt}
+(b) Every Lakeview homeroom holds students from only one grade. A council member suggests
+randomly choosing $2$ homerooms and surveying everyone in them instead. Explain why this plan
+could give a misleading picture of the whole school.
+
+\gradedresponse{\gradedblank[id=q33b, type=rubric, points=2, rubric=../rubrics/saar-u03-sample-midyear-q33b.yaml, display={That is a cluster sample of groups that are alike inside: the 2 homerooms could come from only one or two grades, so whole grades would have no one in the sample. If grades answer differently, the result would not represent the school. Stratifying guarantees every grade is included.}]{\linewidth}{2in}}
+
+% ---------------------------------------------------------------- 34 (1.4)
+\boxguard[22]
+\item To learn how Lakeview students feel about a new phone policy, the principal stands at the
+library door after school and asks each student who walks in: \emph{``Don't you agree that
+phones distract students during class?''}
+
+\vspace{3pt}
+(a) Name the sampling bias in how the students were chosen, and say who is left out.
+
+\gradedresponse{\gradedblank[id=q34a, type=rubric, points=2, rubric=../rubrics/saar-u03-sample-midyear-q34a.yaml, display={A convenience sample, with undercoverage: only students who go to the library after school could be chosen. Students who leave right after school, ride the bus, or have practice had no chance, and they may feel differently about phones.}]{\linewidth}{2in}}
+
+(b) Name the response bias the question invites, and rewrite the question so it pushes
+neither way.
+
+\gradedresponse{\gradedblank[id=q34b, type=rubric, points=2, rubric=../rubrics/saar-u03-sample-midyear-q34b.yaml, display={Acquiescence: ``Don't you agree\ldots?'' leads students to say yes, and asking face to face adds pressure. Neutral: ``Do phones help, hurt, or make no difference to your learning during class?''}]{\linewidth}{2in}}
+
+% ---------------------------------------------------------------- 35 (1.5-1.7)
+\boxguard[22]
+\item A Lakeview science teacher wants to know whether chewing gum during a test changes
+scores. Sixty student volunteers will take the same practice test: half will chew gum and half
+will not.
+
+\vspace{3pt}
+(a) Describe how to use \textbf{random assignment} to form the two groups.
+
+\gradedresponse{\gradedblank[id=q35a, type=rubric, points=2, rubric=../rubrics/saar-u03-sample-midyear-q35a.yaml, display={Number the 60 volunteers 1 to 60. Use a random number generator to pick 30 different numbers; those students chew gum and the other 30 do not. Chance, not the teacher or the students, decides the groups.}]{\linewidth}{2in}}
+
+(b) The gum group's mean score was much higher. Can the teacher conclude that chewing gum
+\emph{caused} the higher scores? Explain, and say who the conclusion applies to.
+
+\gradedresponse{\gradedblank[id=q35b, type=rubric, points=2, rubric=../rubrics/saar-u03-sample-midyear-q35b.yaml, display={Yes. Random assignment made the two groups alike in everything except gum, so the difference can be credited to the gum. The subjects were volunteers, not a random sample, so the conclusion applies to students like these volunteers.}]{\linewidth}{2in}}
+
+% ---------------------------------------------------------------- 36 (2.1, 2.2)
+\boxguard[30]
+\item The dot plot shows the number of days absent last semester for $20$ Lakeview students.
+
+\vspace{2pt}
+{\centering
+\begin{tikzpicture}[x=0.75cm, y=1cm]
+  \draw[thick, charcoal] (-0.4,0) -- (10.4,0);
+  \foreach \val in {0,...,10} {\draw[charcoal] (\val,0) -- (\val,-0.1) node[below, font=\scriptsize] {$\val$};}
+  \node[font=\scriptsize] at (5,-0.62) {Days absent};
+  \dotcol{0}{5} \dotcol{1}{6} \dotcol{2}{4} \dotcol{3}{2} \dotcol{4}{1} \dotcol{6}{1} \dotcol{9}{1}
+\end{tikzpicture}\par}
+
+\vspace{3pt}
+(a) Find the median and the mean number of days absent.
+
+\begin{work}
+  \text{median} &= \text{average of the 10th and 11th values} = \dfrac{1 + 1}{2} = 1 \\
+  \bar{x} &= \dfrac{0(5) + 1(6) + 2(4) + 3(2) + 4 + 6 + 9}{20} = \dfrac{39}{20} = 1.95
+\end{work}
+
+\vspace{2pt}
+Median: \gradedblank[id=q36a1, type=short, points=1, answer={1}, check=numeric, display={1 day}]{2.4cm}{0.75cm}
+\qquad Mean: \gradedblank[id=q36a2, type=short, points=1, answer={1.95}, check=numeric, display={1.95 days}]{2.4cm}{0.75cm}
+
+\vspace{4pt}
+(b) Describe the shape of the distribution. Use the shape to explain why the mean is greater
+than the median.
+
+\gradedresponse{\gradedblank[id=q36b, type=rubric, points=2, rubric=../rubrics/saar-u03-sample-midyear-q36b.yaml, display={Skewed right: most students missed 0 to 2 days, and the tail stretches toward the larger values, out to 9 days. The mean uses every value, so the few large absence counts pull it up; the median stays at the middle student.}]{\linewidth}{2in}}
+
+% ---------------------------------------------------------------- 37 (2.3)
+\boxguard[22]
+\item Eleven Lakeview students timed their wait in the cafeteria line, in minutes, in order:
+$2$, $3$, $4$, $4$, $5$, $6$, $6$, $7$, $8$, $9$, $18$.
+
+\vspace{3pt}
+(a) Find the five-number summary. (Leave the median out of both halves.)
+
+\vspace{3pt}
+Min: \gradedblank[id=q37a1, type=short, points=0.4, answer={2}, check=numeric]{1.2cm}{0.75cm}
+\hfill $Q_1$: \gradedblank[id=q37a2, type=short, points=0.4, answer={4}, check=numeric]{1.2cm}{0.75cm}
+\hfill Median: \gradedblank[id=q37a3, type=short, points=0.4, answer={6}, check=numeric]{1.2cm}{0.75cm}
+\hfill $Q_3$: \gradedblank[id=q37a4, type=short, points=0.4, answer={8}, check=numeric]{1.2cm}{0.75cm}
+\hfill Max: \gradedblank[id=q37a5, type=short, points=0.4, answer={18}, check=numeric]{1.2cm}{0.75cm}
+
+\vspace{4pt}
+(b) Use the $1.5 \times \text{IQR}$ rule to decide whether the $18$-minute wait is an outlier.
+Show the fences.
+
+\begin{work}
+  \text{IQR} &= 8 - 4 = 4, \qquad 1.5 \times 4 = 6 \\
+  \text{fences} &= 4 - 6 = -2 \quad\text{and}\quad 8 + 6 = 14
+\end{work}
+
+\gradedresponse{\gradedblank[id=q37b, type=rubric, points=2, rubric=../rubrics/saar-u03-sample-midyear-q37b.yaml, display={IQR = 4, so the fences are $-2$ and $14$ minutes. 18 is above the upper fence of 14, so the 18-minute wait is an outlier.}]{\linewidth}{2in}}
+
+% ---------------------------------------------------------------- 38 (2.4)
+\boxguard[30]
+\item The boxplots compare the quiz scores of two Lakeview classes. Both are roughly symmetric.
+
+\vspace{2pt}
+{\centering
+\begin{tikzpicture}[x=0.15cm, y=1cm]
+  \draw[thick, charcoal] (45,0) -- (100,0);
+  \foreach \val in {50,55,...,100} {\draw[charcoal] (\val,0) -- (\val,-0.1) node[below, font=\scriptsize] {$\val$};}
+  \node[font=\scriptsize] at (72.5,-0.62) {Quiz score (points)};
+  \drawbox{1.9}{60}{72}{80}{86}{95}{Period 2}
+  \drawbox{0.9}{50}{66}{80}{90}{98}{Period 5}
+\end{tikzpicture}\par}
+
+\vspace{3pt}
+(a) Find the IQR of each class.
+
+\vspace{3pt}
+Period 2 IQR: \gradedblank[id=q38a1, type=short, points=1, answer={14}, check=numeric, display={14 points}]{2.4cm}{0.75cm}
+\qquad Period 5 IQR: \gradedblank[id=q38a2, type=short, points=1, answer={24}, check=numeric, display={24 points}]{2.4cm}{0.75cm}
+
+\vspace{4pt}
+(b) Compare the two classes' scores --- center and spread --- in context, using comparative
+words. Which class is more consistent?
+
+\gradedresponse{\gradedblank[id=q38b, type=rubric, points=2, rubric=../rubrics/saar-u03-sample-midyear-q38b.yaml, display={Both classes have the same median, 80 points. Period 5's scores are much more spread out (IQR 24, range 48) than Period 2's (IQR 14, range 35), so Period 2's scores are more consistent.}]{\linewidth}{2in}}
+
+% ---------------------------------------------------------------- 39 (3.1)
+\boxguard[26]
+\item Lakeview surveyed $180$ students about how they prefer to attend club meetings.
+
+\vspace{2pt}
+{\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l c c c}
+\rowcolor{frost}
+ & \textbf{In person} & \textbf{Online} & \textbf{Total} \\
+Underclassmen (9--10) & $66$ & $54$ & $120$ \\
+Upperclassmen (11--12) & $24$ & $36$ & $60$ \\
+Total & $90$ & $90$ & $180$ \\
+\end{tabular}\par}
+
+\vspace{3pt}
+(a) What percent of underclassmen prefer online meetings? What percent of upperclassmen do?
+
+\begin{work}
+  54 \div 120 = 0.45 = 45\% \qquad 36 \div 60 = 0.60 = 60\%
+\end{work}
+
+\vspace{2pt}
+Underclassmen: \gradedblank[id=q39a1, type=short, points=1, answer={45}, check=numeric, display={45\%}]{2.4cm}{0.75cm}\,\%
+\qquad Upperclassmen: \gradedblank[id=q39a2, type=short, points=1, answer={60}, check=numeric, display={60\%}]{2.4cm}{0.75cm}\,\%
+
+\vspace{4pt}
+(b) Sam says, \emph{``Underclassmen are more likely to prefer online meetings, because $54$
+underclassmen chose online and only $36$ upperclassmen did.''} Is Sam right? Explain.
+
+\gradedresponse{\gradedblank[id=q39b, type=rubric, points=2, rubric=../rubrics/saar-u03-sample-midyear-q39b.yaml, display={No. The groups are different sizes (120 and 60), so raw counts can't be compared. Only 45\% of underclassmen prefer online, against 60\% of upperclassmen, so upperclassmen are more likely to prefer online meetings.}]{\linewidth}{2in}}
+
+% ---------------------------------------------------------------- 40 (3.2)
+\boxguard[30]
+\item The Venn diagram shows how many of $50$ Lakeview students are in band and in choir.
+One of the $50$ students is chosen at random.
+
+\vspace{2pt}
+{\centering
+\vennframe{Band\\($20$ in all)}{Choir\\($23$ in all)}{\large $12$}{\large $8$}{\large $15$}{\large $15$}{$50$ students}\par}
+
+\vspace{3pt}
+(a) Find $P(\text{choir only})$ and $P(\text{band or choir})$. Give each as a fraction or a
+decimal.
+
+\vspace{3pt}
+$P(\text{choir only})$: \gradedblank[id=q40a1, type=short, points=1, answer={0.3}, display={$\frac{15}{50} = 0.3$}]{2.6cm}{0.85cm}
+\qquad $P(\text{band or choir})$: \gradedblank[id=q40a2, type=short, points=1, answer={0.7}, display={$\frac{35}{50} = 0.7$}]{2.6cm}{0.85cm}
+
+\vspace{4pt}
+(b) Kai says $P(\text{band or choir}) = \frac{43}{50}$, because $20 + 23 = 43$. Explain Kai's
+mistake.
+
+\gradedresponse{\gradedblank[id=q40b, type=rubric, points=2, rubric=../rubrics/saar-u03-sample-midyear-q40b.yaml, display={Adding the two circle totals counts the 8 students in both band and choir twice. Add each region inside the circles once: 12 + 8 + 15 = 35, so the probability is 35/50 = 0.7.}]{\linewidth}{2in}}
+
+\end{enumerate}
+\normalsize
+
+\end{document}

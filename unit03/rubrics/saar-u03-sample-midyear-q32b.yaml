@@ -1,0 +1,11 @@
+# Rubric for saar-u03-sample-midyear item q32b (unit03/midyear/sample_exam).
+id: q32b
+points: 2
+task: "Decide whether 14% (14 of 100 sampled Lakeview students who bike) is a parameter or a statistic, and whether a second random sample would give exactly 14%."
+criteria:
+  - id: statistic
+    points: 1
+    full: "Statistic, because it describes the 100 sampled students, not all 1,240."
+  - id: variability
+    points: 1
+    full: "No: a second random sample would probably give a different percent because of sampling variability."

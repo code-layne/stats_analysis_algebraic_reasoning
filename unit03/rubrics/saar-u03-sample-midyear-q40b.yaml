@@ -1,0 +1,11 @@
+# Rubric for saar-u03-sample-midyear item q40b (unit03/midyear/sample_exam).
+id: q40b
+points: 2
+task: "Explain Kai's mistake in saying P(band or choir) = 43/50 because 20 + 23 = 43."
+criteria:
+  - id: twice
+    points: 1
+    full: "Says adding the circle totals counts the 8 students in both twice."
+  - id: fix
+    points: 1
+    full: "Correct count 12 + 8 + 15 = 35, so P = 35/50 = 0.7."

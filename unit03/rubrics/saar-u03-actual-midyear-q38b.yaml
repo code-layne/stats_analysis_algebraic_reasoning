@@ -1,0 +1,11 @@
+# Rubric for saar-u03-actual-midyear item q38b (unit03/midyear/actual_exam).
+id: q38b
+points: 2
+task: "Compare Lunch A and Lunch B waits (center and spread) and say which period's waits are more consistent."
+criteria:
+  - id: center
+    points: 1
+    full: "Both medians are 11 minutes (about the same center), stated in context."
+  - id: spread
+    points: 1
+    full: "Lunch B is more spread out (IQR 11 vs 5), so Lunch A is more consistent; uses comparative words."

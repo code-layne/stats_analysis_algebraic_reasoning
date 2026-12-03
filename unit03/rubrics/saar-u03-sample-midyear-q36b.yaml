@@ -1,0 +1,11 @@
+# Rubric for saar-u03-sample-midyear item q36b (unit03/midyear/sample_exam).
+id: q36b
+points: 2
+task: "Describe the shape of the days-absent dot plot and explain why the mean (1.95) is greater than the median (1)."
+criteria:
+  - id: shape
+    points: 1
+    full: "Skewed right: most values at 0-2 days with a long tail toward larger values (out to 9)."
+  - id: explain
+    points: 1
+    full: "The mean uses every value, so the few large values in the right tail pull it up; the median does not move with them."

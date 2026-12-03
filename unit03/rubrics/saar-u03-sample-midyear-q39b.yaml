@@ -1,0 +1,11 @@
+# Rubric for saar-u03-sample-midyear item q39b (unit03/midyear/sample_exam).
+id: q39b
+points: 2
+task: "Respond to Sam's claim that underclassmen are more likely to prefer online because 54 > 36."
+criteria:
+  - id: counts
+    points: 1
+    full: "Says raw counts can't be compared because the groups are different sizes (120 vs 60)."
+  - id: percents
+    points: 1
+    full: "Compares conditional percents, 45% vs 60%, and concludes upperclassmen are more likely to prefer online."

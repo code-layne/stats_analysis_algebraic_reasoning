@@ -1,0 +1,11 @@
+# Rubric for saar-u03-actual-midyear item q35b (unit03/midyear/actual_exam).
+id: q35b
+points: 2
+task: "Decide whether the stretching experiment shows stretching caused faster sprint times, and say who the conclusion applies to."
+criteria:
+  - id: cause
+    points: 1
+    full: "Yes, because random assignment made the groups alike except for stretching."
+  - id: scope
+    points: 1
+    full: "The subjects were volunteers, so the conclusion applies to students like these volunteers, not every student."

@@ -1,0 +1,11 @@
+# Rubric for saar-u03-sample-midyear item q37b (unit03/midyear/sample_exam).
+id: q37b
+points: 2
+task: "Use the 1.5 x IQR rule to decide whether the 18-minute cafeteria wait is an outlier."
+criteria:
+  - id: fences
+    points: 1
+    full: "IQR = 4 and fences -2 and 14 minutes."
+  - id: decide
+    points: 1
+    full: "18 is above the upper fence of 14, so it is an outlier."

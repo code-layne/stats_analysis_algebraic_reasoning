@@ -1,0 +1,11 @@
+# Rubric for saar-u03-actual-midyear item q34a (unit03/midyear/actual_exam).
+id: q34a
+points: 2
+task: "Name the sampling bias in surveying students in one lunch period's line, and say who is left out."
+criteria:
+  - id: name
+    points: 1
+    full: "Names convenience sampling or undercoverage."
+  - id: who
+    points: 1
+    full: "Names who had no chance (other lunch periods, students who bring lunch, absent students, etc.) and that they may feel differently."
